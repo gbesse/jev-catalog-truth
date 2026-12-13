@@ -39,6 +39,10 @@ def component(source):
         not isinstance(value, str) or len(value) > 1000 for value in values.values()
     ):
         raise InputError("invalid_entity")
+    namespace = metadata.get("namespace", "default")
+    if not isinstance(namespace, str) or not namespace.strip() or len(namespace) > 100:
+        raise InputError("invalid_namespace")
+    values["namespace"] = namespace
     if any(not values[key] for key in ("name", "type", "lifecycle", "owner")):
         raise InputError("invalid_entity")
     return values
@@ -49,7 +53,7 @@ def adapt(payload):
         raise InputError("invalid_case")
     before = component(payload.get("before_yaml"))
     after = component(payload.get("after_yaml"))
-    if before["name"] != after["name"]:
+    if before["name"] != after["name"] or before["namespace"] != after["namespace"]:
         raise InputError("entity_mismatch")
     readme, reason = payload.get("readme_excerpt"), payload.get("reason")
     if (

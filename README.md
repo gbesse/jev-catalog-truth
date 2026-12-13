@@ -25,3 +25,12 @@
 **Uso.** Instale `python3 -m pip install -r requirements.txt` y ejecute `python3 app.py --demo`. Para sus archivos, cargue `TYPESAFE_API_KEY` en el entorno y ejecute `python3 app.py --before anterior.yaml --after nuevo.yaml --readme extracto.txt --reason "Motivo del cambio"`. También puede usar `--input` con un JSON que contenga `before_yaml`, `after_yaml`, `readme_excerpt` y `reason`. Pruebas: `python3 -m unittest discover -s tests -v`. El README es una prueba declarada, no una verdad absoluta; los comentarios de PR no se publican automáticamente.
 
 MIT · v0.1.0
+
+
+## Mise à jour / Update / Actualización
+
+Une comparaison de composant conserve son espace de noms Backstage comme partie de l’identité.
+
+Include the Backstage namespace in component identity checks.
+
+Incluir el espacio de nombres Backstage al comprobar la identidad de componentes.
